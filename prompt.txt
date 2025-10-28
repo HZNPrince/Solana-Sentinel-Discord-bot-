@@ -1,0 +1,170 @@
+// --- 3. THE AI PROMPT (Adding "What's the Output?" with Modal) ---
+    const topics = [
+      // Rust Basics
+      "Rust Ownership",
+      "Rust Borrowing",
+      "Rust Lifetimes",
+      "Rust Structs vs Enums",
+      "Rust Traits",
+      "Rust Generics",
+      "Rust Error Handling (Result/Option)",
+      "Rust Closures",
+      "Rust Iterators",
+      "Rust Pattern Matching",
+      "Rust Standard Library (Vec, HashMap, String)",
+      "Rust Shadowing",
+      // Solana Basics
+      "Solana Accounts Model",
+      "Solana Transactions",
+      "Solana Instructions",
+      "Solana Rent",
+      "Solana Program Derived Addresses (PDAs)",
+      "Solana Cross-Program Invocation (CPI)",
+      "Solana System Program",
+      "Solana Token Program (SPL)",
+      "Solana Metaplex NFTs",
+      // Anchor Specifics
+      "Anchor Accounts Struct",
+      "Anchor #[program]",
+      "Anchor Constraints",
+      "Anchor CPI Calls",
+      "Anchor PDAs",
+      "Anchor Error Handling",
+      "Anchor Events",
+    ]
+
+    // Added 'whats_the_output'
+    const formats = [
+      "find_the_bug",
+      "multiple_choice",
+      "whats_the_output",
+      "syntax_error",
+      "conceptual_question",
+    ]
+
+    const randomTopic = topics[Math.floor(Math.random() * topics.length)]
+    const randomFormat = formats[Math.floor(Math.random() * formats.length)]
+
+    // --- Specific instructions based on format ---
+    let formatSpecificInstructions = ""
+    let interactionType = "buttons" // Default to buttons
+
+    if (randomFormat === "whats_the_output") {
+      formatSpecificInstructions = `
+          - Generate a tricky Rust code snippet (under 15 lines) that uses concepts like ownership, borrowing, lifetimes, or shadowing.
+          - The code MUST produce a single, distinct output via \`println!\`.
+          - The \`question_text\` should ask the user "What will this code print?".
+          - The \`interaction.type\` MUST be "modal".
+          - The \`interaction.options\` array MUST be empty.
+          - The \`solution.correct_answer\` MUST be the exact string output by the \`println!\` macro (without quotes unless the output itself has quotes).
+        `
+      interactionType = "modal" // Set interaction type for this format
+    } else if (randomFormat === "find_the_bug") {
+      formatSpecificInstructions = `
+          - Generate a Rust, Solana, or Anchor code snippet (under 20 lines) containing ONE subtle but significant bug (e.g., logic error, security flaw, misuse of API).
+          - The \`question_text\` should ask the user to identify the bug.
+          - The \`interaction.type\` MUST be "buttons".
+          - Provide 3-4 \`interaction.options\`: one correct description of the bug, and 2-3 plausible incorrect options.
+          - The \`solution.correct_answer\` MUST be the label of the correct option.
+        `
+    }
+    // Add more 'else if' blocks here for other formats later (syntax_error, conceptual_question etc.)
+    else {
+      // Default/Fallback for other types (can refine later)
+      formatSpecificInstructions = `
+          - Ask a conceptual multiple-choice question about the topic.
+          - The \`interaction.type\` MUST be "buttons".
+          - Provide 3-4 \`interaction.options\`: one correct, 2-3 incorrect.
+          - The \`solution.correct_answer\` MUST be the label of the correct option.
+        `
+    }
+
+    const prompt = `
+        You are Solana Sentinel. Generate one coding challenge.
+
+        **Constraints:**
+        1.  **Topic Focus**: The challenge must be primarily about **${randomTopic}**.
+        2.  **Challenge Format**: The challenge format must be **${randomFormat}**.
+        3.  **Difficulty**: Aim for 'Medium' difficulty.
+        4.  **Code Length (If applicable)**: Prefer concise code snippets (under 15-20 lines) focusing on the core concept.
+        ${formatSpecificInstructions}
+
+        **Output Format:**
+        Respond ONLY with a single minified JSON object in this exact format. Ensure all strings are properly escaped for JSON.
+        {
+          "topic": "${randomTopic}",
+          "difficulty": "Medium",
+          "challenge_type": "${randomFormat}",
+          "question_text": "STRING",
+          "code_block": "STRING (Optional, use \\n for newlines)",
+          "interaction": {
+            "type": "${interactionType}",
+            "options": [
+              // Include options ONLY if type is 'buttons'
+              // { "label": "STRING (Max 80 chars)", "is_correct": BOOLEAN }
+            ]
+          },
+          "solution": {
+            "correct_answer": "STRING", // Exact output string for 'whats_the_output', correct label for 'buttons'
+            "explanation": "STRING"
+          }
+        }
+      `
+
+
+
+
+const topics = [
+      "Rust Ownership", "Rust Borrowing", "Rust Lifetimes", "Rust Structs vs Enums",
+      "Rust Traits", "Rust Generics", "Rust Error Handling (Result/Option)",
+      "Rust Closures", "Rust Iterators", "Rust Pattern Matching",
+      "Rust Standard Library (Vec, HashMap, String)", "Rust Shadowing",
+      "Solana Accounts Model", "Solana Transactions", "Solana Instructions",
+      "Solana Rent", "Solana Program Derived Addresses (PDAs)", "Solana Cross-Program Invocation (CPI)",
+      "Solana System Program", "Solana Token Program (SPL)", "Solana Metaplex NFTs",
+      "Anchor Accounts Struct", "Anchor #[program]", "Anchor Constraints",
+      "Anchor CPI Calls", "Anchor PDAs", "Anchor Error Handling", "Anchor Events",
+    ];
+    const formats = [
+      "find_the_bug", "multiple_choice", "whats_the_output",
+      "syntax_error", "conceptual_question",
+    ];
+    const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+    const randomFormat = formats[Math.floor(Math.random() * formats.length)];
+
+    let formatSpecificInstructions = "";
+    let interactionType = "buttons";
+
+    if (randomFormat === "whats_the_output") {
+      formatSpecificInstructions = `
+          - Generate a tricky Rust code snippet (under 15 lines) that uses concepts like ownership, borrowing, lifetimes, or shadowing.
+          - The code MUST produce a single, distinct output via \`println!\`.
+          - The \`question_text\` should ask the user "What will this code print?".
+          - The \`interaction.type\` MUST be "modal".
+          - The \`interaction.options\` array MUST be empty.
+          - The \`solution.correct_answer\` MUST be the exact string output by the \`println!\` macro (without quotes unless the output itself has quotes).
+        `;
+      interactionType = "modal";
+    } else if (randomFormat === "find_the_bug") {
+      formatSpecificInstructions = `
+          - Generate a Rust, Solana, or Anchor code snippet (under 20 lines) containing ONE subtle but significant bug.
+          - The \`question_text\` should ask the user to identify the bug.
+          - The \`interaction.type\` MUST be "buttons".
+          - Provide 3-4 \`interaction.options\`: one correct description of the bug, and 2-3 plausible incorrect options. Max 55 chars per label.
+          - The \`solution.correct_answer\` MUST be the label of the correct option.
+        `;
+    } else {
+      formatSpecificInstructions = `
+          - Ask a conceptual multiple-choice question about the topic.
+          - The \`interaction.type\` MUST be "buttons".
+          - Provide 3-4 \`interaction.options\`: one correct, 2-3 incorrect. Max 55 chars per label.
+          - The \`solution.correct_answer\` MUST be the label of the correct option.
+        `;
+    }
+
+    const prompt = `
+        You are Solana Sentinel. Generate one coding challenge.
+        **Constraints:** Topic: ${randomTopic}. Format: ${randomFormat}. Difficulty: Medium. Prefer concise code (under 20 lines). ${formatSpecificInstructions}
+        **Output Format:** Respond ONLY with a single minified JSON object:
+        {"topic": "${randomTopic}", "difficulty": "Medium", "challenge_type": "${randomFormat}", "question_text": "STRING", "code_block": "STRING (Optional, use \\n)", "interaction": {"type": "${interactionType}", "options": [{"label": "STRING (Max 55 chars)", "is_correct": BOOLEAN}, ...]}, "solution": {"correct_answer": "STRING", "explanation": "STRING"}}
+      `;

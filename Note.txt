@@ -1,0 +1,51 @@
+solana-sentinel/
+├── node_modules/     (npm makes this for you)
+├── .env              (You create this. It's for your secrets!)
+├── package.json      (npm made this)
+├── tsconfig.json     (tsc made this)
+└── src/              (You create this 'src' folder)
+    ├── index.ts          (Our bot's main "entry point")
+    ├── database.ts       (Our MongoDB connection logic)
+    ├── register-commands.ts (A script we run ONCE to tell Discord our commands)
+    │
+    ├── models/           (A folder for our database "blueprints")
+    │   ├── User.model.ts     (The blueprint for a user's points)
+    │   └── Challenge.model.ts (The blueprint for a saved challenge)
+    │
+    └── commands/         (A folder for our command logic)
+        ├── dev_grind.ts
+        └── dev_info.ts
+
+I want to create a bot for me discord server named solana sentinel, the bot has 2 functions
+Part 1 : The bot is a genius , he has all the information from rust , solana , and anchor docs , and web3 contents. So when a person gives a prompt /dev_help Can pda account be used in CPI transfers or sends a image of error he is getting , the gem give a curated answer to help the dev out .
+Part 2 : This is the engaging part , it has few parts
+1 : /dev_grind the bot will give variating coding challenges(example :output, complete the code , syntax , ownership problem, theoretical and many more... which can be of rust anchor solana , the challenges can be given in an image which can be better,) which the person has few minutes to solve and answer with replying the message
+2: Twice a day the bot will give a coding challenges just like the /dev_grind but abit harder ...
+3: /dev_info to give a guide to this bot
+4: I want to create a point system to make it engaging, like for suppose 1-2 points for the /dev_grind and 5-10 Dev points to random coding challege the bot tweets between 5-10 Dev points and the bot sends a leaderboard image with standings at the end of the day
+4: /dev_stats will give a customised image for stats about the user which you suggest
+
+
+What is Solana Sentinel?
+Solana Sentinel is your AI-powered assistant and training partner for learning Rust, Solana, and Anchor development right here in Discord. It's designed to help you learn faster and test your knowledge in a fun, engaging way.
+Core Commands
+/dev_info: 🤔 Use this command anytime you forget what the bot does or need a quick reminder of the commands. It's the bot's built-in guide.
+/dev_grind: 💻 This is your main practice command! Run it whenever you want a coding challenge.
+The bot will give you a random, unique challenge related to Rust, Solana, or Anchor.
+Challenges come in different formats: finding bugs in code, figuring out what code will print, answering multiple-choice questions, and more.
+You'll get buttons to select your answer or a popup box (modal) to type your answer.
+Answer correctly, and you earn Dev Points! ✨
+Stuck? No problem! Use the "Reveal Answer" button to see the solution and explanation (you just won't get points for that one).
+/dev_stats: 📊 Want to see how you're doing? Use this command (you can also mention another user like /dev_stats @user) to get a cool, custom image card showing:
+Your total Dev Points.
+Your current Rank on the server leaderboard.
+How many /dev_grind challenges you've solved.
+(Soon) How many Daily Challenges you've solved.
+When you joined the server.
+The Point System & Leaderboard
+Earning Points: You primarily earn "Dev Points" by correctly solving the /dev_grind challenges. (Daily challenges and harder tasks will offer more points in the future).
+Leaderboard: Your points contribute to a server-wide leaderboard. The /dev_stats command shows your rank, and soon the bot will post daily leaderboard updates. Compete with others and show off your skills!
+Coming Soon!
+/dev_help: 💡 Soon, you'll be able to ask the bot complex development questions about Rust, Solana, and Anchor (even showing it error screenshots!), and it will give you detailed, accurate answers based on official documentation.
+Daily Challenges: Harder, scheduled challenges posted twice a day for more points.
+Essentially, Solana Sentinel is here to make learning Solana development more interactive and rewarding. Keep grinding! 💪
